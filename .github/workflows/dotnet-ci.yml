@@ -1,4 +1,4 @@
-﻿name: .NET CI
+name: .NET CI
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Detect .NET SDK version
         id: get-dotnet-version
@@ -34,7 +34,7 @@ jobs:
         shell: bash
 
       - name: Cache NuGet packages
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('**/Directory.Packages.props', '**/*.csproj') }}
@@ -42,7 +42,7 @@ jobs:
             nuget-${{ runner.os }}-
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ steps.get-dotnet-version.outputs.dotnet-version }}
 
@@ -66,7 +66,7 @@ jobs:
           reportgenerator -reports:"TestResults/*.cobertura.xml" -targetdir:"coverage-report" -reporttypes:"Html;Cobertura"
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:
