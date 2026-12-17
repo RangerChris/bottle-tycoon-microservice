@@ -1,7 +1,7 @@
 ﻿<Project>
     <PropertyGroup>
         <!-- Repository-wide required TargetFramework -->
-        <EnforceTargetFramework>net10.0</EnforceTargetFramework>
+        <EnforceTargetFramework>net11.0</EnforceTargetFramework>
     </PropertyGroup>
 
     <!--
