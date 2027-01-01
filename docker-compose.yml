@@ -1,6 +1,6 @@
 services:
   gameservicepostgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: bottle-tycoon-gameservice-postgres
     environment:
       POSTGRES_DB: GameServiceOwner
@@ -19,7 +19,7 @@ services:
       - bottle-tycoon
 
   truckpostgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: bottle-tycoon-truck-postgres
     environment:
       POSTGRES_DB: TruckServiceOwner
@@ -38,7 +38,7 @@ services:
       - bottle-tycoon
 
   recyclerpostgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: bottle-tycoon-recycler-postgres
     environment:
       POSTGRES_DB: RecyclerServiceOwner
@@ -57,7 +57,7 @@ services:
       - bottle-tycoon
 
   recyclingplantpostgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: bottle-tycoon-recyclingplant-postgres
     environment:
       POSTGRES_DB: RecyclingPlantServiceOwner
